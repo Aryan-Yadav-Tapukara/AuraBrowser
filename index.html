@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraBrowser — Light as Air. Fast as Thought.</title>
+  <meta name="description" content="A sleek, ultra-light Windows 10 & 11 browser built for effortless streaming, low RAM usage, built-in ad protection, and a 300% Sound Studio." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='%230D0D12' stroke='%236366F1' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%237C7FFF' stroke-width='4' opacity='0.9'/%3E%3Cpath d='M22 45 L32 19 L42 45 M25 36 H39' fill='none' stroke='%23F4F4F8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lively Interactive Ambient Background -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="cursor-orb" id="cursorOrb" aria-hidden="true"></div>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="AuraBrowser Home">
+        <svg class="brand-emblem" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+          <defs>
+            <linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="58" height="58" rx="14" fill="#0D0D12" stroke="rgba(99,102,241,0.55)" stroke-width="2" />
+          <circle cx="32" cy="32" r="20" fill="none" stroke="url(#auraGrad)" stroke-width="4.2" />
+          <path d="M22 44 L32 19 L42 44 M25.5 36 H38.5" fill="none" stroke="#F4F4F8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text"><strong>AURA</strong>BROWSER</span>
+        <span class="version-pill">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Chapters">
+        <a href="#themes">Themes</a>
+        <a href="#memory">Memory</a>
+        <a href="#sound">Sound Studio</a>
+        <a href="#shield">Ad Shield</a>
+        <a href="#essentials">Essentials</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm js-download-btn" href="https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.0.0/AuraBrowser_Setup.exe" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#themes">Themes</a>
+      <a href="#memory">Memory</a>
+      <a href="#sound">Sound Studio</a>
+      <a href="#shield">Ad Shield</a>
+      <a href="#essentials">Essentials</a>
+      <a href="https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.0.0/AuraBrowser_Setup.exe" class="js-download-btn" target="_blank" rel="noopener">Download for Windows</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-pill reveal">
+          <span class="pulse-dot"></span>
+          <span>Made for Windows 10 &amp; 11</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Light as Air.<br />
+          <span class="gradient-text">Built for Speed.</span>
+        </h1>
+
+        <p class="hero-sub reveal">
+          A modern Windows browser designed to keep your PC cool, quiet, and fast — with built-in ad protection, a 300% Sound Studio, and ultra-low memory use.
+        </p>
+
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg js-download-btn" href="https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.0.0/AuraBrowser_Setup.exe" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download for Windows</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#themes">
+            <span>Explore Features</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </a>
+        </div>
+
+        <!-- Quick Metric Strip -->
+        <div class="hero-stats reveal">
+          <div class="stat-chip">
+            <span class="stat-val mono">107.1 MB</span>
+            <span class="stat-lbl">YouTube Stream RAM</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-chip">
+            <span class="stat-val mono">300%</span>
+            <span class="stat-lbl">Live Audio Booster</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-chip">
+            <span class="stat-val">Instant</span>
+            <span class="stat-lbl">Dark &amp; Light Sync</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-chip">
+            <span class="stat-val">1-Click</span>
+            <span class="stat-lbl">Ad &amp; Tracker Shield</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 01: Dual Themes -->
+    <section class="chapter" id="themes">
+      <div class="container chapter-grid">
+        <div class="chapter-copy reveal">
+          <span class="chapter-num">01 / DUAL THEMES</span>
+          <h2>Day or Night.<br />Every Surface Synced.</h2>
+          <p>
+            Switch effortlessly between sleek midnight obsidian and crisp daylight white. One click updates your window frame, address bar, popups, and start page together.
+          </p>
+
+          <div class="interactive-panel">
+            <span class="panel-label">Try Theme Switcher</span>
+            <div class="segmented-switch" role="tablist" aria-label="Theme Switcher">
+              <button type="button" class="seg-btn active" id="btnThemeDark" role="tab" aria-selected="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Dark Mode</span>
+              </button>
+              <button type="button" class="seg-btn" id="btnThemeLight" role="tab" aria-selected="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                <span>Light Mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-visual reveal">
+          <div class="stage-frame theme-stage" id="themeStage">
+            <div class="stage-viewport">
+              <img
+                src="assets/home-dark.jpg"
+                alt="AuraBrowser Dark Mode start page"
+                class="stage-img active js-zoomable"
+                id="imgHomeDark"
+                data-caption="Dark Mode — Deep obsidian interface with editable start-page shortcuts."
+              />
+              <img
+                src="assets/home-light.jpg"
+                alt="AuraBrowser Light Mode start page"
+                class="stage-img js-zoomable"
+                id="imgHomeLight"
+                data-caption="Light Mode — Crisp daylight chrome with crescent-moon toggle."
+              />
+            </div>
+            <div class="stage-bar">
+              <span id="themeCaption">Dark Mode Preview</span>
+              <span class="zoom-tag">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02: Featherweight Memory -->
+    <section class="chapter" id="memory">
+      <div class="container chapter-grid chapter-reverse">
+        <div class="chapter-copy reveal">
+          <span class="chapter-num">02 / LOW SYSTEM USAGE</span>
+          <h2>86% Less RAM.<br />Even on YouTube.</h2>
+          <p>
+            Heavy browsers eat gigabytes of memory just playing one video. AuraBrowser automatically trims unused memory and puts idle background tabs to sleep so older laptops stay snappy.
+          </p>
+
+          <div class="interactive-panel ram-panel">
+            <div class="ram-header">
+              <span class="panel-label">Live Comparison (1080p Stream)</span>
+              <button type="button" class="pill-action" id="btnReplayRam">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>Animate</span>
+              </button>
+            </div>
+
+            <div class="ram-bars">
+              <div class="ram-row">
+                <div class="ram-row-top">
+                  <span class="ram-brand">AuraBrowser</span>
+                  <span class="mono ram-num accent" id="auraRamNum">107.1 MB</span>
+                </div>
+                <div class="ram-track">
+                  <div class="ram-fill ram-fill-aura" id="ramBarAura" style="width: 13.4%"></div>
+                </div>
+              </div>
+
+              <div class="ram-row">
+                <div class="ram-row-top">
+                  <span class="ram-brand muted">Microsoft Edge</span>
+                  <span class="mono ram-num muted" id="edgeRamNum">799.7 MB</span>
+                </div>
+                <div class="ram-track">
+                  <div class="ram-fill ram-fill-edge" id="ramBarEdge" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="savings-badge" id="savingsBadge">Saves ~692 MB on a single video tab</div>
+          </div>
+        </div>
+
+        <div class="chapter-visual reveal">
+          <div class="stage-frame">
+            <div class="stage-viewport">
+              <img
+                src="assets/illus-memory.jpg"
+                alt="Minimalist illustration of featherweight memory efficiency"
+                class="stage-img active js-zoomable"
+                id="imgMemIllus"
+                data-caption="Featherweight architecture — slim footprint contrasted against heavy browser stacks."
+              />
+              <img
+                src="assets/benchmark-taskmanager.jpg"
+                alt="Windows Task Manager side-by-side comparison showing 107.1 MB vs 799.7 MB"
+                class="stage-img js-zoomable"
+                id="imgMemProof"
+                data-caption="Real Windows Task Manager test: AuraBrowser at 107.1 MB vs Edge at 799.7 MB."
+              />
+            </div>
+            <div class="stage-bar">
+              <div class="view-toggle" role="tablist" aria-label="Memory Visual Switch">
+                <button type="button" class="vt-btn active" data-show="imgMemIllus" data-hide="imgMemProof">Illustration</button>
+                <button type="button" class="vt-btn" data-show="imgMemProof" data-hide="imgMemIllus">Task Manager Proof</button>
+              </div>
+              <span class="zoom-tag">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Sound Studio & Visualizer -->
+    <section class="chapter" id="sound">
+      <div class="container chapter-grid">
+        <div class="chapter-copy reveal">
+          <span class="chapter-num">03 / SOUND STUDIO</span>
+          <h2>Amplify Up to 300%<br />with Real-Time EQ.</h2>
+          <p>
+            Quiet laptop speakers? Dial up the Master Volume past 100% or shape every frequency across 8 studio bands — and watch your sound react live.
+          </p>
+
+          <!-- Interactive Sound Adjuster & Visualizer -->
+          <div class="interactive-panel sound-studio" id="soundStudio">
+            <div class="studio-top">
+              <button type="button" class="btn btn-primary btn-xs" id="btnSynthToggle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Play Audio Demo</span>
+              </button>
+              <button type="button" class="pill-action" id="btnEqReset">Reset</button>
+            </div>
+
+            <!-- Real-time Canvas Audio Visualizer -->
+            <div class="viz-wrap">
+              <canvas id="audioVizCanvas" width="460" height="58" aria-label="Live Audio Frequency Visualizer"></canvas>
+            </div>
+
+            <div class="vol-row">
+              <span>Master Volume</span>
+              <span class="mono vol-val" id="gainReadout">100%</span>
+            </div>
+            <div class="vol-slider-box">
+              <input type="range" id="masterGainSlider" min="0" max="300" value="100" aria-label="Master Volume Percentage" />
+              <span class="unity-mark" title="100%"></span>
+            </div>
+
+            <div class="preset-row" id="presetPills" role="group" aria-label="Sound Presets">
+              <button type="button" class="p-pill" data-preset="0">Flat</button>
+              <button type="button" class="p-pill" data-preset="1">Bass Boost</button>
+              <button type="button" class="p-pill" data-preset="2">Music</button>
+              <button type="button" class="p-pill" data-preset="3">Vocals</button>
+              <button type="button" class="p-pill active" data-preset="4">Movies</button>
+              <button type="button" class="p-pill" data-preset="5">Treble</button>
+              <button type="button" class="p-pill" data-preset="6">Custom</button>
+            </div>
+
+            <div class="eq-sliders" id="eqBandsGrid"></div>
+          </div>
+        </div>
+
+        <div class="chapter-visual reveal">
+          <div class="stage-frame">
+            <div class="stage-viewport">
+              <img
+                src="assets/illus-audio.jpg"
+                alt="3D glowing equalizer pillars and acoustic soundwave illustration"
+                class="stage-img active js-zoomable"
+                id="imgAudioIllus"
+                data-caption="8-Band Sound Studio & Booster artwork."
+              />
+              <img
+                src="assets/feature-audio-eq.png"
+                alt="Actual AuraBrowser Audio & Equalizer toolbar flyout"
+                class="stage-img js-zoomable"
+                id="imgAudioShot"
+                data-caption="Real in-browser Audio & Equalizer flyout with Movies preset active."
+              />
+            </div>
+            <div class="stage-bar">
+              <div class="view-toggle" role="tablist" aria-label="Sound Visual Switch">
+                <button type="button" class="vt-btn active" data-show="imgAudioIllus" data-hide="imgAudioShot">Illustration</button>
+                <button type="button" class="vt-btn" data-show="imgAudioShot" data-hide="imgAudioIllus">Browser Flyout</button>
+              </div>
+              <span class="zoom-tag">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Ad Shield -->
+    <section class="chapter" id="shield">
+      <div class="container chapter-grid chapter-reverse">
+        <div class="chapter-copy reveal">
+          <span class="chapter-num">04 / AD SHIELD</span>
+          <h2>Browse Quietly.<br />Zero Clutter.</h2>
+          <p>
+            Built-in ad and tracker blocking works silently from launch without nagging setup tabs. Pause or configure any site with a single click right from your toolbar.
+          </p>
+
+          <!-- Interactive Ad Shield Simulator -->
+          <div class="interactive-panel shield-sim">
+            <div class="flyout-replica">
+              <div class="flyout-info">
+                <strong>Ad Blocker</strong>
+                <span class="flyout-status" id="adblockStatusText">Active &amp; Protecting</span>
+              </div>
+              <div class="flyout-controls">
+                <button type="button" class="pill-switch on" id="btnAdblockToggle" role="switch" aria-checked="true" aria-label="Toggle Ad Shield">
+                  <span class="pill-knob"></span>
+                </button>
+                <span class="sep-line"></span>
+                <button type="button" class="gear-btn" id="btnAdblockGear" title="Settings" aria-label="Settings">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Page Simulation -->
+            <div class="page-preview shielded" id="adblockPagePreview">
+              <div class="preview-header">
+                <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span>
+                <span class="preview-badge" id="previewBadge">Distractions Blocked</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-ad" id="previewAdTop">Sponsored Banner Ad</div>
+                <div class="preview-article">
+                  <div class="line w-70"></div>
+                  <div class="line w-100"></div>
+                  <div class="line w-85"></div>
+                </div>
+                <div class="preview-ad" id="previewAdPopup">Tracking Popup Overlay</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-visual reveal">
+          <div class="stage-frame">
+            <div class="stage-viewport">
+              <img
+                src="assets/illus-shield.jpg"
+                alt="3D glowing dark-glass privacy shield deflecting clutter"
+                class="stage-img active js-zoomable"
+                id="imgShieldIllus"
+                data-caption="Built-in Ad & Tracker Shield artwork."
+              />
+              <img
+                src="assets/feature-adblocker.png"
+                alt="Actual AuraBrowser compact Ad Blocker flyout"
+                class="stage-img js-zoomable"
+                id="imgShieldShot"
+                data-caption="Real in-browser Ad Blocker pill toggle and Settings flyout."
+              />
+            </div>
+            <div class="stage-bar">
+              <div class="view-toggle" role="tablist" aria-label="Shield Visual Switch">
+                <button type="button" class="vt-btn active" data-show="imgShieldIllus" data-hide="imgShieldShot">Illustration</button>
+                <button type="button" class="vt-btn" data-show="imgShieldShot" data-hide="imgShieldIllus">Browser Flyout</button>
+              </div>
+              <span class="zoom-tag">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 05: Everyday Essentials (Clean Interactive Selector) -->
+    <section class="chapter essentials-chapter" id="essentials">
+      <div class="container">
+        <div class="essentials-head reveal">
+          <span class="chapter-num">05 / EVERYDAY ESSENTIALS</span>
+          <h2>Simple Details You'll Love Using.</h2>
+        </div>
+
+        <div class="essentials-tabs reveal" role="tablist" aria-label="Everyday Essentials">
+          <button type="button" class="ess-tab active" data-tab="shortcuts">Quick Shortcuts</button>
+          <button type="button" class="ess-tab" data-tab="downloads">Downloads &amp; History</button>
+          <button type="button" class="ess-tab" data-tab="fullscreen">Cinema Fullscreen</button>
+          <button type="button" class="ess-tab" data-tab="sleeper">Smart Tab Sleep</button>
+        </div>
+
+        <div class="essentials-stage reveal" id="essentialsStage">
+          <div class="ess-copy">
+            <h3 id="essTitle">Editable Start-Page Shortcuts</h3>
+            <p id="essDesc">Pin your favorite sites right on the home screen. Add, edit, or delete cards anytime — changes sync cleanly across every open tab.</p>
+          </div>
+          <div class="ess-demo" id="essDemo">
+            <!-- Rendered interactively by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Download CTA -->
+    <section class="chapter cta-section" id="download">
+      <div class="container">
+        <div class="cta-card reveal">
+          <span class="chapter-num">FREE FOR WINDOWS 10 &amp; 11</span>
+          <h2>Ready for a Lighter Web?</h2>
+          <p>Download the standalone installer and experience AuraBrowser in under a minute.</p>
+          <a class="btn btn-primary btn-lg js-download-btn" href="https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.0.0/AuraBrowser_Setup.exe" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Installer (v1.0.0)</span>
+          </a>
+          <span class="cta-meta mono">AuraBrowser_Setup.exe • v1.0.0 • Windows 64-bit</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>AuraBrowser</strong> v1.0.0 — Fast, Light Windows Browser</span>
+      <div class="footer-links">
+        <a href="#themes">Themes</a>
+        <a href="#memory">Memory</a>
+        <a href="#sound">Sound Studio</a>
+        <a href="#shield">Ad Shield</a>
+        <a href="https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.0.0/AuraBrowser_Setup.exe" class="js-download-btn" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Glassmorphic Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
