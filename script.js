@@ -1,4 +1,4 @@
-const DOWNLOAD_URL = "https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.0.0/AuraBrowser_Setup.exe";
+const DOWNLOAD_URL = "https://github.com/Aryan-Yadav-Tapukara/AuraBrowser/releases/download/v1.1.0/AuraBrowser_Setup.exe";
 
 (() => {
   // ---------------------------------------------------------------------------
